@@ -1,14 +1,24 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate,useLocation } from "react-router-dom";
 
 function Signup() {
     const navigate = useNavigate();
+    const location = useLocation();
     const [isSlidingToLogin, setIsSlidingToLogin] = useState(false);
+    const [Name,setName] = useState('');
+    const [Password,setPassword] = useState(location.state && location.state.password ? location.state.password : '');
+    const [Email,setEmail] = useState(location.state && location.state.email ? location.state.email : '');
+    const [role,setRole] = useState('Student');
 
     const handleGoToLogin = () => {
         setIsSlidingToLogin(true);
         setTimeout(() => {
-            navigate('/login');
+            navigate('/login',{
+                state:{
+                    email: Email,
+                    password: Password
+                }
+            });
         }, 220);
     };
 
@@ -58,24 +68,24 @@ function Signup() {
 
                     <form className="signup-form">
                         <div className="form-field">
-                            <label htmlFor="signup-name">Full name</label>
-                            <input id="signup-name" name="name" type="text" placeholder="Enter your full name" autoComplete="name" />
+                            <label htmlFor="signup-name">Full Name</label>
+                            <input id="signup-name" name="name"  onChange={(e)=>setName(e.target.value)} type="text" placeholder="Enter your full name" autoComplete="name" />
                         </div>
                         <div className="form-field">
-                            <label htmlFor="signup-email">Email address</label>
-                            <input id="signup-email" name="email" type="email" placeholder="you@example.com" autoComplete="email" />
+                            <label htmlFor="signup-email">Email Address</label>
+                            <input id="signup-email" value={Email} name="email" onChange={(e)=>setEmail(e.target.value)} type="email" placeholder="you@example.com" autoComplete="email" />
                         </div>
                         <div className="form-field">
                             <label htmlFor="signup-password">Password</label>
-                            <input id="signup-password" name="password" type="password" placeholder="Create a password" autoComplete="new-password" />
+                            <input id="signup-password" value={Password} name="password" onChange={(e)=>setPassword(e.target.value)} type="password" placeholder="Create a password" autoComplete="new-password" />
                         </div>
 
                         <fieldset className="role-field">
                             <legend>I am a...</legend>
-                            <div className="role-options">
-                                <button type="button" className="role-option is-selected" aria-pressed="true">Student</button>
-                                <button type="button" className="role-option" aria-pressed="false">Educator</button>
-                                <button type="button" className="role-option" aria-pressed="false">Recruiter</button>
+                            <div className="role-options" >
+                                <button type="button" className={`role-option ${role === 'Student' ? 'is-selected' : ''}`} onClick={() => setRole('Student')} aria-pressed="true">Student</button>
+                                <button type="button" className={`role-option ${role === 'Educator'? 'is-selected' : ''}`} onClick={() => setRole('Educator')} aria-pressed="false">Educator</button>
+                                <button type="button" className={`role-option ${role === 'Recruiter'? 'is-selected' : ''}`} onClick={() => setRole('Recruiter')} aria-pressed="false">Recruiter</button>
                             </div>
                         </fieldset>
 

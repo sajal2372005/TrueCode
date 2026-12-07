@@ -1,9 +1,12 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate,useLocation } from 'react-router-dom';
 
 function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [isSlidingToSignup, setIsSlidingToSignup] = useState(false);
+  const [Email,setEmail] = useState(location.state && location.state.email ? location.state.email : '');
+  const [Password,setPassword] = useState(location.state && location.state.password ? location.state.password : '');
 
   const codeSnipper = `function mergeSort(arr)`;
   const codeSnipper2 = `if (arr.length <= 1)`;
@@ -13,8 +16,13 @@ function Login() {
   const handleGoToSignup = () => {
     setIsSlidingToSignup(true);
     setTimeout(() => {
-      navigate('/signup');
-    }, 220); // waits for the CSS glider transition before switching pages
+      navigate('/signup',{
+        state:{
+            email: Email,
+            password: Password
+        }
+      });
+    }, 220);
   };
 
   return (
@@ -68,12 +76,12 @@ function Login() {
 
           <form className="signup-form">
             <div className="form-field">
-              <label htmlFor="full-name">Full name</label>
-              <input id="full-name" name="name" type="text" placeholder="Enter your full name" autoComplete="name" />
+              <label htmlFor="full-name">Email Address</label>
+              <input id="full-name" name="name" type="text" value={Email} onChange={(e)=>setEmail(e.target.value)} placeholder="Enter your full name" autoComplete="name" />
             </div>
             <div className="form-field">
               <label htmlFor="password">Password</label>
-              <input id="password" name="password" type="password" placeholder="Enter your password" autoComplete="current-password" />
+              <input id="password" name="password" type="password" value={Password} onChange={(e)=>setPassword(e.target.value)} placeholder="Enter your password" autoComplete="current-password" />
             </div>
 
             <button type="submit" className="primary-button">
